@@ -1,8 +1,12 @@
+## Verified synthetic demo (2026-12-02)
+
+Two synthetic workbooks, three rows, GMV 3,000, revenue 2,700, 30 orders. Six local tests passed; schema drift, invalid revenue and duplicate dates blocked; five exports reconciled. New CI workflow included. [Evidence and limitations](docs/evidence/EVIDENCE_REVIEW_20261202.md). Run python scripts/run_synthetic_demo.py and python -m unittest discover -s tests -v. Historical 105-row checkpoint is separate; private mode still requires source data.
+
 ## Public evidence and reproducibility boundary (reviewed 2026-09-18)
 
 The committed data-quality snapshot records **105 rows** and zero findings for the listed validation checks. This is a recorded portfolio checkpoint, not a claim that the source Excel files are public or that a hosted pipeline is always running.
 
-The repository currently has no Dockerfile, GitHub Actions workflow, or automated regression suite. A fresh clone excludes private raw Excel files and the generated SQLite database. The documented runner performs Transform → Load → Analytics, and the five portfolio exports are separate evidence outputs. A synthetic fixture, tests, and CI workflow are appropriate future extensions.
+The repository now includes synthetic demo, automated regression and CI; no Dockerfile. The existing private runner and historical outputs remain separate.
 
 # E-commerce Data Pipeline
 

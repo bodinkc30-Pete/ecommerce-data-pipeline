@@ -78,7 +78,7 @@ monthly_summary = connection.execute(
     """
 ).fetchall()
 
-average_gmv_per_order = summary[0] / summary[1]
+average_gmv_per_order = summary[0] / summary[1] if summary[1] else 0.0
 
 connection.close()
 

@@ -13,6 +13,9 @@ selected_files = [
 ]
 print(f"Found {len(shop_files)} shop files")
 print(f"Selected {len(selected_files)} files for processing")
+if not selected_files:
+    raise ValueError('NO_SOURCE_FILES')
+
 reference_columns = None
 dataframes = []
 for file_path in selected_files:
@@ -30,6 +33,8 @@ for file_path in selected_files:
         reference_columns = current_columns
 
     same_schema = current_columns == reference_columns
+    if not same_schema:
+        raise ValueError('SCHEMA_DRIFT')
 
     print(
         f"{file_path.name}: "
@@ -84,7 +89,8 @@ combined_dataframe["รายได้รวม"] = pd.to_numeric(
 print(f"Revenue type after conversion: {combined_dataframe['รายได้รวม'].dtype}")
 invalid_revenue = combined_dataframe["รายได้รวม"].isna().sum()
 print(f"Invalid revenue values: {invalid_revenue}")
-combined_dataframe["รายได้รวม"] = combined_dataframe["รายได้รวม"].fillna(0)
+if invalid_revenue:
+    raise ValueError('INVALID_REVENUE')
 remaining_invalid_revenue = combined_dataframe["รายได้รวม"].isna().sum()
 print(f"Remaining invalid revenue values: {remaining_invalid_revenue}")
 print(combined_dataframe["รายได้รวม"].tail())
@@ -123,6 +129,15 @@ standard_columns = [
 if len(combined_dataframe.columns) != len(standard_columns):
     raise ValueError("Column count does not match the standard schema")
 combined_dataframe.columns = standard_columns
+# Grain is one daily shop record, not multi-store/platform.
+import numpy as np
+numeric = combined_dataframe[standard_columns[1:-1]].apply(pd.to_numeric, errors="coerce")
+if (combined_dataframe["date"].isna().any() or combined_dataframe["date"].duplicated().any()
+    or numeric.isna().any().any() or not np.isfinite(numeric.to_numpy(dtype=float)).all()
+    or (numeric < 0).any().any() or combined_dataframe.empty):
+    raise ValueError("DQ_GATE_FAILED")
+combined_dataframe[standard_columns[1:-1]] = numeric
+
 print(combined_dataframe.columns.tolist())
 OUTPUT_FILE = Path("data/staging/shop_daily.csv")
 combined_dataframe.to_csv(

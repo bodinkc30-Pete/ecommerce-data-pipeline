@@ -1,0 +1,8 @@
+test_duplicate_date (test_synthetic_pipeline.PipelineTests.test_duplicate_date) ... ok
+test_exports_and_dq (test_synthetic_pipeline.PipelineTests.test_exports_and_dq) ... ok
+test_invalid_revenue (test_synthetic_pipeline.PipelineTests.test_invalid_revenue) ... ok
+test_recovery_and_rerun (test_synthetic_pipeline.PipelineTests.test_recovery_and_rerun) ... ok
+test_schema_drift (test_synthetic_pipeline.PipelineTests.test_schema_drift) ... ok
+test_source_and_kpi_reconciliation (test_synthetic_pipeline.PipelineTests.test_source_and_kpi_reconciliation) ... ok
+Ran 6 tests in 7.631s
+OK
