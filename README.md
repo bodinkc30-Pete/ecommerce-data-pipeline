@@ -679,3 +679,9 @@ Six synthetic tests passed. The baseline has three rows, GMV 3000, orders 30 and
 ![Actual GitHub Actions screenshot](docs/evidence/audit-20261204/ci-direct.png)
 
 The linked register distinguishes native UI screenshots, log-view captures, simulations and unverified production controls.
+
+## Fresh native SQL evidence — 4 December 2026
+
+Fresh execution of the existing synthetic Excel to SQLite full-refresh lab. Three rows, GMV 3000, 30 orders, revenue 2700, 270 visitors, zero DQ errors, five exports. Three injected faults (schema, revenue, duplicate) rejected with prior output hashes unchanged; recovered output matched baseline. The native SQL client screenshot shows monthly and total KPIs and integrity_check ok. Not an incremental load or real business financial report.
+
+[Native SQL captures, reproducibility, machine-readable results and boundaries](docs/evidence/native-sql-20261204/EVIDENCE.md).

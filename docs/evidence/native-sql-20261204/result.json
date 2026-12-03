@@ -1,0 +1,49 @@
+{
+  "baseline": {
+    "rows": 3,
+    "gmv": 3000,
+    "orders": 30,
+    "revenue": 2700,
+    "visitors": 270,
+    "weighted_conversion_rate": 0.1111111111111111,
+    "gmv_per_order": 100.0,
+    "monthly": [
+      [
+        "2026-01",
+        2500,
+        25
+      ],
+      [
+        "2026-02",
+        500,
+        5
+      ]
+    ],
+    "export_revenue": 2700.0,
+    "export_gmv": 3000.0,
+    "export_count": 5,
+    "dq_errors": 0
+  },
+  "faults": [
+    {
+      "case": "schema",
+      "exit": 1,
+      "error": "SCHEMA_DRIFT",
+      "prior_hashes_unchanged": true
+    },
+    {
+      "case": "revenue",
+      "exit": 1,
+      "error": "INVALID_REVENUE",
+      "prior_hashes_unchanged": true
+    },
+    {
+      "case": "duplicate",
+      "exit": 1,
+      "error": "DQ_GATE_FAILED",
+      "prior_hashes_unchanged": true
+    }
+  ],
+  "recovery_matches": true,
+  "load_strategy": "FULL_REFRESH"
+}
