@@ -1,0 +1,24 @@
+2026-12-02T11:01:47.0700771Z test_duplicate_date (test_synthetic_pipeline.PipelineTests.test_duplicate_date) ... ok
+2026-12-02T11:01:48.7998403Z test_source_and_kpi_reconciliation (test_synthetic_pipeline.PipelineTests.test_source_and_kpi_reconciliation) ... ok
+2026-12-02T11:01:48.8018506Z Ran 6 tests in 2.863s
+2026-12-02T11:01:51.6220989Z   "mode": "SYNTHETIC_ONLY",
+2026-12-02T11:01:51.6240637Z     "rows": 3,
+2026-12-02T11:01:51.6241079Z     "gmv": 3000,
+2026-12-02T11:01:51.6241346Z     "orders": 30,
+2026-12-02T11:01:51.6241725Z     "revenue": 2700,
+2026-12-02T11:01:51.6245318Z     "dq_errors": 0
+2026-12-02T11:01:51.6245938Z       "case": "schema",
+2026-12-02T11:01:51.6246106Z       "exit": 1,
+2026-12-02T11:01:51.6246274Z       "error": "SCHEMA_DRIFT",
+2026-12-02T11:01:51.6246475Z       "prior_hashes_unchanged": true
+2026-12-02T11:01:51.6246973Z       "case": "revenue",
+2026-12-02T11:01:51.6247144Z       "exit": 1,
+2026-12-02T11:01:51.6247310Z       "error": "INVALID_REVENUE",
+2026-12-02T11:01:51.6247515Z       "prior_hashes_unchanged": true
+2026-12-02T11:01:51.6248015Z       "case": "duplicate",
+2026-12-02T11:01:51.6248191Z       "exit": 1,
+2026-12-02T11:01:51.6248353Z       "error": "DQ_GATE_FAILED",
+2026-12-02T11:01:51.6248550Z       "prior_hashes_unchanged": true
+2026-12-02T11:01:51.6249029Z   "recovery_matches": true,
+2026-12-02T11:01:51.6249224Z   "load_strategy": "FULL_REFRESH",
+2026-12-02T11:01:51.6249426Z   "status": "PASS"

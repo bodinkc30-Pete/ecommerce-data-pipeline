@@ -669,3 +669,13 @@ The `.gitignore` configuration prevents raw Excel files, the SQLite database, st
 Data Engineering Portfolio Project
 
 Focused on building reproducible, maintainable, validated, and portfolio-safe data pipelines using Python, Pandas, SQL, and SQLite.
+
+## Evidence audit — 4 December 2026
+
+Six synthetic tests passed. The baseline has three rows, GMV 3000, orders 30 and revenue 2700. Schema drift, invalid revenue and duplicate faults returned exit 1, prior output hashes stayed unchanged, and the recovery matched. Load strategy is FULL_REFRESH.
+
+[Evidence register, execution scope and remaining gaps](docs/evidence/audit-20261204/EVIDENCE.md) | [Original CI run](https://github.com/bodinkc30-Pete/ecommerce-data-pipeline/actions/runs/46867067285) | [Selected execution log](docs/evidence/audit-20261204/selected-execution-log.txt)
+
+![Actual GitHub Actions screenshot](docs/evidence/audit-20261204/ci-direct.png)
+
+The linked register distinguishes native UI screenshots, log-view captures, simulations and unverified production controls.
