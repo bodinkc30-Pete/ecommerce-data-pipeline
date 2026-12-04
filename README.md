@@ -689,3 +689,7 @@ Fresh execution of the existing synthetic Excel to SQLite full-refresh lab. Thre
 ## Engineering standards pilot (2026-12-05)
 
 Experimental branch: locked uv environment, Ruff lint/format, pytest regression and failure gates on Python 3.12/3.14. Original ETL behavior preserved. [Measured before/after, reproduction and rollback](docs/evidence/engineering-pilot-20261205/EVIDENCE.md). Legacy requirements and commands remain supported. Hosted CI and engine performance are separate acceptance gates; no production or speed-up claim.
+
+## Optional performance benchmark and reliability lab (2026-12-05)
+
+[24 measured Pandas/Polars observations](benchmarks/benchmark_report.md) and [actual SQLite lock diagnosis with optional versioned publication recovery](docs/evidence/engineering-pilot-20261205/RELIABILITY.md). Original Pandas Excel pipeline retained. Separate benchmark environment. No claim of production speedup or atomic publication in the legacy runner.

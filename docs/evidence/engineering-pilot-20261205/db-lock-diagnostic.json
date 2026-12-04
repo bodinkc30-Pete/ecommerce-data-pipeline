@@ -1,0 +1,14 @@
+{
+  "case": "SQLITE_EXCLUSIVE_LOCK",
+  "legacy_returncode": 1,
+  "error": "database is locked",
+  "changed_artifacts_on_failure": [
+    "data/processed/shop_daily.csv",
+    "data/staging/shop_daily.csv"
+  ],
+  "database_unchanged": true,
+  "legacy_full_refresh_partial_write": true,
+  "recovered_after_release": 3200,
+  "restored_original_fixture": true,
+  "scope": "disposable synthetic lab"
+}

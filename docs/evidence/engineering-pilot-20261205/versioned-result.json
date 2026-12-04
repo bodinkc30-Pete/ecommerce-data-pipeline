@@ -1,0 +1,147 @@
+﻿{
+  "status": "PASS",
+  "scope": "single-writer synthetic versioned publication",
+  "first": {
+    "run_id": "d75a1d27-06cc-4adb-bd08-08d3af54d346",
+    "recovery_of": null,
+    "status": "SUCCESS",
+    "started_at": "2026-12-04T18:50:51.392650+00:00",
+    "finished_at": "2026-12-04T18:50:54.122562+00:00",
+    "duration_seconds": 2.73,
+    "sources": [
+      {
+        "file": "shop-1.xlsx",
+        "sha256": "f296e6262dd77761ab2020fb04ceaadb59af20e4876b24724e357398bb4d897a"
+      },
+      {
+        "file": "shop-2.xlsx",
+        "sha256": "abafded5c8d3a42a28767eabdea506b28f269ede63515bc2523fefacc765f8e5"
+      }
+    ],
+    "rows_in": 3,
+    "rows_out": 3,
+    "dq_errors": 0,
+    "result": {
+      "rows": 3,
+      "gmv": 3000,
+      "orders": 30,
+      "revenue": 2700,
+      "visitors": 270,
+      "weighted_conversion_rate": 0.1111111111111111,
+      "gmv_per_order": 100.0,
+      "monthly": [
+        [
+          "2026-01",
+          2500,
+          25
+        ],
+        [
+          "2026-02",
+          500,
+          5
+        ]
+      ],
+      "export_revenue": 2700.0,
+      "export_gmv": 3000.0,
+      "export_count": 5,
+      "dq_errors": 0
+    },
+    "output_hashes": {
+      "data/staging/shop_daily.csv": "db98f128d593aaa612a30548b13422b5b28d437b92262c9fc508bfb888d25ded",
+      "data/processed/ecommerce.db": "50cad582f5db7c87b79ec25e2699d40c9a5222d0432ff3132cd01e569c4c600d",
+      "data/processed/shop_daily.csv": "db98f128d593aaa612a30548b13422b5b28d437b92262c9fc508bfb888d25ded",
+      "data/processed/portfolio_outputs/sample_channel_gmv_metrics.csv": "66d7ef6c4acbda114b36612391cbdfca445abc64707b418e800af0fe9385b7a8",
+      "data/processed/portfolio_outputs/sample_daily_performance.csv": "381ff6cced8b0f46d7d0efa5d4ed58564677e3ef6c5059d445f482a44a3fb062",
+      "data/processed/portfolio_outputs/sample_data_quality_summary.csv": "31e5e5e0e842e3277fa51911b2805d32dc02390f4b54fee66855c273478aed46",
+      "data/processed/portfolio_outputs/sample_top_revenue_days.csv": "c01e4f72040addaa62e52382e6f417b042d64b58eac8531edfd4ffce01c97dcc",
+      "data/processed/portfolio_outputs/sample_traffic_conversion_summary.csv": "4737c63f368d4935ed59885a58f8d2bc5dfdd9e9f965fadb89b4ea5f9a2f450b"
+    },
+    "previous_run": null
+  },
+  "failure": {
+    "run_id": "d7fbbce2-7105-4cce-9dad-f6bd6545a033",
+    "recovery_of": null,
+    "status": "FAILED",
+    "started_at": "2026-12-04T18:50:54.149794+00:00",
+    "finished_at": "2026-12-04T18:51:04.043570+00:00",
+    "duration_seconds": 9.894,
+    "sources": [
+      {
+        "file": "shop-1.xlsx",
+        "sha256": "5ce3c8628d205858ed87b92b4938b37012c43cdfc7a46d28729fc60ffaa52f7f"
+      },
+      {
+        "file": "shop-2.xlsx",
+        "sha256": "788d4facc4695799c0d84589b6298faa779d1214f61acdf3a752041bde744739"
+      }
+    ],
+    "rows_in": 3,
+    "rows_out": null,
+    "dq_errors": null,
+    "error_code": "DATABASE_LOCKED",
+    "stage_csv_written": true,
+    "previous_run": "d75a1d27-06cc-4adb-bd08-08d3af54d346",
+    "pointer_unchanged": true
+  },
+  "recovered": {
+    "run_id": "098394f6-beb1-4e60-a202-415181e81e88",
+    "recovery_of": "d7fbbce2-7105-4cce-9dad-f6bd6545a033",
+    "status": "SUCCESS",
+    "started_at": "2026-12-04T18:51:04.050838+00:00",
+    "finished_at": "2026-12-04T18:51:06.694353+00:00",
+    "duration_seconds": 2.644,
+    "sources": [
+      {
+        "file": "shop-1.xlsx",
+        "sha256": "ad151aa1e5ba585413f6c8c881508d8d7d7f4470ee267fb987e317f336074530"
+      },
+      {
+        "file": "shop-2.xlsx",
+        "sha256": "b9e57765706a9cc71eee26da1bb36a8fd22ac2da52e76467c07de5ae8194093d"
+      }
+    ],
+    "rows_in": 3,
+    "rows_out": 3,
+    "dq_errors": 0,
+    "result": {
+      "rows": 3,
+      "gmv": 3000,
+      "orders": 30,
+      "revenue": 2700,
+      "visitors": 270,
+      "weighted_conversion_rate": 0.1111111111111111,
+      "gmv_per_order": 100.0,
+      "monthly": [
+        [
+          "2026-01",
+          2500,
+          25
+        ],
+        [
+          "2026-02",
+          500,
+          5
+        ]
+      ],
+      "export_revenue": 2700.0,
+      "export_gmv": 3000.0,
+      "export_count": 5,
+      "dq_errors": 0
+    },
+    "output_hashes": {
+      "data/staging/shop_daily.csv": "db98f128d593aaa612a30548b13422b5b28d437b92262c9fc508bfb888d25ded",
+      "data/processed/ecommerce.db": "50cad582f5db7c87b79ec25e2699d40c9a5222d0432ff3132cd01e569c4c600d",
+      "data/processed/shop_daily.csv": "db98f128d593aaa612a30548b13422b5b28d437b92262c9fc508bfb888d25ded",
+      "data/processed/portfolio_outputs/sample_channel_gmv_metrics.csv": "66d7ef6c4acbda114b36612391cbdfca445abc64707b418e800af0fe9385b7a8",
+      "data/processed/portfolio_outputs/sample_daily_performance.csv": "381ff6cced8b0f46d7d0efa5d4ed58564677e3ef6c5059d445f482a44a3fb062",
+      "data/processed/portfolio_outputs/sample_data_quality_summary.csv": "31e5e5e0e842e3277fa51911b2805d32dc02390f4b54fee66855c273478aed46",
+      "data/processed/portfolio_outputs/sample_top_revenue_days.csv": "c01e4f72040addaa62e52382e6f417b042d64b58eac8531edfd4ffce01c97dcc",
+      "data/processed/portfolio_outputs/sample_traffic_conversion_summary.csv": "4737c63f368d4935ed59885a58f8d2bc5dfdd9e9f965fadb89b4ea5f9a2f450b"
+    },
+    "previous_run": "d75a1d27-06cc-4adb-bd08-08d3af54d346"
+  },
+  "previous_hashes_unchanged": true,
+  "recovery_matches_baseline": true,
+  "published_versions": 2,
+  "audit_records": 3
+}

@@ -25,13 +25,13 @@ Ruff formatting retained equivalent Python AST for all eight original source fil
 
 ## Reproduce
 From this pilot branch:
-\`\`\`bash
+```bash
 uv sync --locked --python 3.12
 uv run --locked ruff check src scripts tests run_pipeline.py
 uv run --locked ruff format --check src scripts tests run_pipeline.py
 uv run --locked pytest -q
 uv run --locked python scripts/run_synthetic_demo.py
-\`\`\`
+```
 Repeat with Python 3.14 in a separate clean environment. For previous source, checkout baseline commit in a separate worktree. Use original requirements and unittest commands. Do not run the private pipeline against real inputs. Rollback: remain on main/baseline; abandon the pilot branch or revert the scoped pilot commit after merge (no DB migration or cloud change).
 
 ## Before and after screenshots
@@ -58,3 +58,11 @@ The two images are browser captures of actual selected local execution logs, not
 - phase1-local.json: 071b5069c7be72433392936ebde82bf3e9f3125fb7c6387c84a9760bede99239
 - profile.json: 8b6d41f271bd7af5e452779875aa453e9932254f9e85dc6a69727fa4215b7246
 - pytest312.txt: 9e030a42531f956c8990dbeea1dcb802195dd80f17349a2ea47f78578d8b3b0a
+
+## Subsequent pilot work
+
+[Actual engine benchmark](../../../benchmarks/benchmark_report.md) | [SQLite fault diagnosis and versioned recovery](RELIABILITY.md) | [Phase 1 hosted CI](https://github.com/bodinkc30-Pete/ecommerce-data-pipeline/actions/runs/47400675246)
+
+![Actual benchmark result viewer](benchmark-results-log-view.png)
+
+![Direct phase 1 GitHub Actions page](phase1-ci-direct.png)

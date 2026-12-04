@@ -1,0 +1,27 @@
+{
+  "seed": 20261205,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "logical_cpus": 32,
+  "ram_gib": 15.620010375976562,
+  "input": [
+    {
+      "rows": 100000,
+      "seed": 20261205,
+      "csv_bytes": 3008026,
+      "parquet_bytes": 1098560
+    },
+    {
+      "rows": 1000000,
+      "seed": 20261205,
+      "csv_bytes": 31077493,
+      "parquet_bytes": 8521467
+    }
+  ],
+  "runs": 24,
+  "status": "PASS",
+  "equivalence": "all metrics, output schema and normalized group output match across both formats and engines",
+  "timing": "worker wall excludes process startup and engine import, includes scan/read, transform, and write Parquet; process_wall includes startup and verification; CPU user+system process time; sampled RSS every 10 ms; no cold-cache claim; 4 requested engine thread cap",
+  "polars": "lazy scan/dedup/join with collect(engine=streaming), then eager DQ and aggregation; no claim all operators stream",
+  "scope": "synthetic order event grain; not the P05 daily Excel workload or proof of production speedup"
+}
