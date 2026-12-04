@@ -1,0 +1,22 @@
+{
+  "scope": "same locked Python 3.14; full tiny synthetic demo including three faults and recovery; not Phase 2 engine benchmark",
+  "sampling": "50 ms sum of parent and child RSS; shared pages may double count; sampled CPU lower bound",
+  "before": {
+    "wall_seconds": 9.221,
+    "peak_sampled_tree_rss_mib": 150.79,
+    "observed_cpu_seconds_lower_bound": 6.438,
+    "sample_count": 150,
+    "rows": 3,
+    "dq_errors": 0,
+    "status": "PASS"
+  },
+  "after": {
+    "wall_seconds": 9.08,
+    "peak_sampled_tree_rss_mib": 149.88,
+    "observed_cpu_seconds_lower_bound": 6.484,
+    "sample_count": 146,
+    "rows": 3,
+    "dq_errors": 0,
+    "status": "PASS"
+  }
+}

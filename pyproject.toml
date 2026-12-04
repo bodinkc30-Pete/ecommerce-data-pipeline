@@ -1,0 +1,24 @@
+[project]
+name = "ecommerce-data-pipeline"
+version = "0.1.0"
+description = "Synthetic Excel to SQLite ETL with regression gates"
+requires-python = ">=3.12,<3.15"
+dependencies = ["pandas==3.0.5", "openpyxl==3.1.5", "numpy==2.5.1"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff==0.16.3"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E7", "E9", "F"]

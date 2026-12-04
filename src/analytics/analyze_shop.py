@@ -8,9 +8,7 @@ TABLE_NAME = "shop_daily"
 
 connection = sqlite3.connect(DATABASE_FILE)
 
-row_count = connection.execute(
-    f"SELECT COUNT(*) FROM {TABLE_NAME}"
-).fetchone()[0]
+row_count = connection.execute(f"SELECT COUNT(*) FROM {TABLE_NAME}").fetchone()[0]
 
 summary = connection.execute(
     f"""

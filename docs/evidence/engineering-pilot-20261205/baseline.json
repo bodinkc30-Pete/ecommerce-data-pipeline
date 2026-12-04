@@ -1,0 +1,66 @@
+{
+  "source_commit": "8bc3c3d109a1b53965ead3af3e44738a4eecb2ba",
+  "environment": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]\n3.0.5 3.1.5",
+  "scope": "existing Python environment, synthetic fixture only",
+  "runs": {
+    "unittest": {
+      "exit": 0,
+      "wall_seconds": 9.425
+    },
+    "demo": {
+      "exit": 0,
+      "wall_seconds": 8.563
+    }
+  },
+  "demo": {
+    "mode": "SYNTHETIC_ONLY",
+    "baseline": {
+      "rows": 3,
+      "gmv": 3000,
+      "orders": 30,
+      "revenue": 2700,
+      "visitors": 270,
+      "weighted_conversion_rate": 0.1111111111111111,
+      "gmv_per_order": 100.0,
+      "monthly": [
+        [
+          "2026-01",
+          2500,
+          25
+        ],
+        [
+          "2026-02",
+          500,
+          5
+        ]
+      ],
+      "export_revenue": 2700.0,
+      "export_gmv": 3000.0,
+      "export_count": 5,
+      "dq_errors": 0
+    },
+    "faults": [
+      {
+        "case": "schema",
+        "exit": 1,
+        "error": "SCHEMA_DRIFT",
+        "prior_hashes_unchanged": true
+      },
+      {
+        "case": "revenue",
+        "exit": 1,
+        "error": "INVALID_REVENUE",
+        "prior_hashes_unchanged": true
+      },
+      {
+        "case": "duplicate",
+        "exit": 1,
+        "error": "DQ_GATE_FAILED",
+        "prior_hashes_unchanged": true
+      }
+    ],
+    "recovery_matches": true,
+    "load_strategy": "FULL_REFRESH",
+    "status": "PASS"
+  }
+}

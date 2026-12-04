@@ -18,9 +18,7 @@ with sqlite3.connect(DATABASE_FILE) as connection:
         index=False,
     )
 
-    row_count = connection.execute(
-        f"SELECT COUNT(*) FROM {TABLE_NAME}"
-    ).fetchone()[0]
+    row_count = connection.execute(f"SELECT COUNT(*) FROM {TABLE_NAME}").fetchone()[0]
 
 
 print(f"Loaded {row_count} rows into table: {TABLE_NAME}")

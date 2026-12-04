@@ -685,3 +685,7 @@ The linked register distinguishes native UI screenshots, log-view captures, simu
 Fresh execution of the existing synthetic Excel to SQLite full-refresh lab. Three rows, GMV 3000, 30 orders, revenue 2700, 270 visitors, zero DQ errors, five exports. Three injected faults (schema, revenue, duplicate) rejected with prior output hashes unchanged; recovered output matched baseline. The native SQL client screenshot shows monthly and total KPIs and integrity_check ok. Not an incremental load or real business financial report.
 
 [Native SQL captures, reproducibility, machine-readable results and boundaries](docs/evidence/native-sql-20261204/EVIDENCE.md).
+
+## Engineering standards pilot (2026-12-05)
+
+Experimental branch: locked uv environment, Ruff lint/format, pytest regression and failure gates on Python 3.12/3.14. Original ETL behavior preserved. [Measured before/after, reproduction and rollback](docs/evidence/engineering-pilot-20261205/EVIDENCE.md). Legacy requirements and commands remain supported. Hosted CI and engine performance are separate acceptance gates; no production or speed-up claim.

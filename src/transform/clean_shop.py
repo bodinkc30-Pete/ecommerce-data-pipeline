@@ -6,15 +6,11 @@ import pandas as pd
 SHOP_DATA_DIR = Path("data/raw/shop")
 
 shop_files = sorted(SHOP_DATA_DIR.glob("*.xlsx"))
-selected_files = [
-    file_path
-    for file_path in shop_files
-    if not file_path.name.endswith("-4.xlsx")
-]
+selected_files = [file_path for file_path in shop_files if not file_path.name.endswith("-4.xlsx")]
 print(f"Found {len(shop_files)} shop files")
 print(f"Selected {len(selected_files)} files for processing")
 if not selected_files:
-    raise ValueError('NO_SOURCE_FILES')
+    raise ValueError("NO_SOURCE_FILES")
 
 reference_columns = None
 dataframes = []
@@ -34,7 +30,7 @@ for file_path in selected_files:
 
     same_schema = current_columns == reference_columns
     if not same_schema:
-        raise ValueError('SCHEMA_DRIFT')
+        raise ValueError("SCHEMA_DRIFT")
 
     print(
         f"{file_path.name}: "
@@ -46,9 +42,7 @@ print(f"Stored {len(dataframes)} dataframes")
 combined_dataframe = pd.concat(dataframes, ignore_index=True)
 print(f"Combined rows: {combined_dataframe.shape[0]}")
 print(f"First column: {combined_dataframe.columns[0]}")
-duplicate_dates = combined_dataframe.duplicated(
-    subset=[combined_dataframe.columns[0]]
-).sum()
+duplicate_dates = combined_dataframe.duplicated(subset=[combined_dataframe.columns[0]]).sum()
 print(f"Duplicate dates: {duplicate_dates}")
 print(f"Total columns after adding source_file: {combined_dataframe.shape[1]}")
 print(f"Date column type: {combined_dataframe.iloc[:, 0].dtype}")
@@ -62,9 +56,7 @@ combined_dataframe[date_column] = pd.to_datetime(
 print(f"Date column type after conversion: {combined_dataframe.iloc[:, 0].dtype}")
 invalid_dates = combined_dataframe[date_column].isna().sum()
 print(f"Invalid dates: {invalid_dates}")
-combined_dataframe = combined_dataframe.sort_values(
-    by=date_column
-).reset_index(drop=True)
+combined_dataframe = combined_dataframe.sort_values(by=date_column).reset_index(drop=True)
 print(f"First date: {combined_dataframe[date_column].min()}")
 print(f"Last date: {combined_dataframe[date_column].max()}")
 
@@ -78,7 +70,7 @@ print(combined_dataframe.dtypes)
 print(combined_dataframe["รายได้รวม"].head(10))
 print(combined_dataframe["รายได้รวม"].apply(type).value_counts())
 text_revenue_values = combined_dataframe.loc[
-    combined_dataframe["รายได้รวม"].apply(type) == str,
+    combined_dataframe["รายได้รวม"].apply(type) == str,  # noqa: E721 - vectorized exact-type comparison
     "รายได้รวม",
 ]
 print(text_revenue_values)
@@ -90,7 +82,7 @@ print(f"Revenue type after conversion: {combined_dataframe['รายได้�
 invalid_revenue = combined_dataframe["รายได้รวม"].isna().sum()
 print(f"Invalid revenue values: {invalid_revenue}")
 if invalid_revenue:
-    raise ValueError('INVALID_REVENUE')
+    raise ValueError("INVALID_REVENUE")
 remaining_invalid_revenue = combined_dataframe["รายได้รวม"].isna().sum()
 print(f"Remaining invalid revenue values: {remaining_invalid_revenue}")
 print(combined_dataframe["รายได้รวม"].tail())
@@ -131,10 +123,16 @@ if len(combined_dataframe.columns) != len(standard_columns):
 combined_dataframe.columns = standard_columns
 # Grain is one daily shop record, not multi-store/platform.
 import numpy as np
+
 numeric = combined_dataframe[standard_columns[1:-1]].apply(pd.to_numeric, errors="coerce")
-if (combined_dataframe["date"].isna().any() or combined_dataframe["date"].duplicated().any()
-    or numeric.isna().any().any() or not np.isfinite(numeric.to_numpy(dtype=float)).all()
-    or (numeric < 0).any().any() or combined_dataframe.empty):
+if (
+    combined_dataframe["date"].isna().any()
+    or combined_dataframe["date"].duplicated().any()
+    or numeric.isna().any().any()
+    or not np.isfinite(numeric.to_numpy(dtype=float)).all()
+    or (numeric < 0).any().any()
+    or combined_dataframe.empty
+):
     raise ValueError("DQ_GATE_FAILED")
 combined_dataframe[standard_columns[1:-1]] = numeric
 
